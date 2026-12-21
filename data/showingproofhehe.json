@@ -1,12 +1,20 @@
 {
-    "id": "138515727",
-    "name": "proof",
-    "author": "hpoison3",
-    "creators": ["hpoison3"],
-    "verifier": "[TTG] hpoison3",
-    "verification": "https://youtu.be/nRSNtfBQmOc",
-    "percentToQualify": 54,
-    "password": "Free to Copy",
-    "records": [
-    ]
+	"id": "138515727",
+	"name": "proof",
+	"author": "hpoison3",
+	"creators": [
+		"hpoison3"
+	],
+	"verifier": "[TTG] hpoison3",
+	"verification": "https://youtu.be/nRSNtfBQmOc",
+	"percentToQualify": 54,
+	"password": "Free to Copy",
+	"records": [
+		{
+			"user": "DrChopper",
+			"link": "https://www.youtube.com/watch?v=mGY7-MR9iSM",
+			"percent": 100,
+			"hz": 240
+		}
+	]
 }
