@@ -79,5 +79,14 @@
 		"from_rank": null,
 		"above": "showingproofhehe",
 		"below": "blenisi"
+	},
+	{
+		"date": 1798057527,
+		"action": "placed",
+		"name": "wd_zock_in_deltaru",
+		"to_rank": 13,
+		"from_rank": null,
+		"above": "hppwood",
+		"below": "zockz_toot"
 	}
 ]
