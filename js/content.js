@@ -12,9 +12,22 @@ const benchmarker = '_';
 
 function normalizeUserName(value) {
     if (typeof value !== 'string') return null;
-    const cleaned = value.trim().replace(/\s+/g, ' ');
+    const cleaned = value
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/^\[TTG\]\s*/i, '');
     if (!cleaned || cleaned === '-' || cleaned === '—') return null;
     return cleaned;
+}
+
+function lookupFlag(flags, value) {
+    const normalized = normalizeUserName(value);
+    if (!normalized) return undefined;
+
+    const direct = Object.keys(flags).find(
+        (name) => normalizeUserName(name)?.toLowerCase() === normalized.toLowerCase(),
+    );
+    return direct ? flags[direct] : undefined;
 }
 
 async function safeJsonFetch(url, fallback = []) {
@@ -82,6 +95,12 @@ export async function fetchList() {
                         level.percentToQualify = 100;
                     }
                     level["path"] = path;
+                    level.verifier = normalizeUserName(level.verifier);
+                    if (Array.isArray(level.creators)) {
+                        level.creators = level.creators
+                            .map(normalizeUserName)
+                            .filter(Boolean);
+                    }
 
                     try {
                         if (level.records) {
@@ -90,7 +109,7 @@ export async function fetchList() {
                                 const user = normalizeUserName(record.user);
                                 if (!user) return;
                                 record.user = user;
-                                record.flag = flags[user];
+                                record.flag = lookupFlag(flags, user);
                             });
 
                         }
@@ -200,7 +219,7 @@ export async function fetchLeaderboard(list) {
                 completed: [],
                 progressed: [],
                 userPacks: [],
-                flag: flags[sanitizedPerson]
+                flag: lookupFlag(flags, sanitizedPerson)
             };
             const { created } = scoreMap[creator];
             created.push({
@@ -225,7 +244,7 @@ export async function fetchLeaderboard(list) {
             completed: [],
             progressed: [],
             userPacks: [],
-            flag: flags[sanitizedVerifier]
+            flag: lookupFlag(flags, sanitizedVerifier)
         };
         completedPacksMap[verifier] ??= new Set();
 
