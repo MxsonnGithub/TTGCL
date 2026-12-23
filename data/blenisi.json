@@ -11,5 +11,12 @@
 	"difficulty": 12,
 	"song": "portal to the other toot",
 	"enjoyment": 7,
-	"records": []
+	"records": [
+		{
+			"user": "Dennifan",
+			"link": "https://www.youtube.com/watch?v=NNScgJCnv-4",
+			"percent": 100,
+			"hz": 480
+		}
+	]
 }
